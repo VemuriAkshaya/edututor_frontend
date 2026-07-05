@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTutor AI - Your Personal AI Learning Assistant</title>
+    <meta name="description" content="Unlock your learning potential with EduTutor AI. Explore personalized student tools, custom quizzes, and smart study analytics.">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">EDUTUTOR AI</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="landing-header">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>EduTutor AI</span>
+        </div>
+        
+        <nav class="nav-links" id="nav-links">
+            <a href="#hero" class="nav-link">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#feedback" class="nav-link">Feedback</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions" id="nav-actions">
+            <!-- Theme Toggle -->
+            <button class="btn-icon theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="login.html" class="btn btn-outline">Student Login</a>
+            <a href="login.html" class="btn btn-primary">Get Started</a>
+        </div>
+
+        <div class="mobile-nav-toggle" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-content fade-in">
+            <div class="badge badge-primary" style="margin-bottom: 16px; padding: 6px 12px; font-size: 0.85rem;">
+                <i class="fas fa-sparkles" style="margin-right: 6px;"></i> Next Generation Learning
+            </div>
+            <h1>Your Personal <span>AI Learning</span> Assistant</h1>
+            <p>EduTutor AI adapts to your learning pace, answers tricky questions in real time, and helps you test your knowledge with personalized quizzes. Step into the future of custom-tailored education.</p>
+            <div class="hero-cta">
+                <a href="login.html" class="btn btn-primary btn-lg">Get Started Free <i class="fas fa-arrow-right"></i></a>
+                <a href="#features" class="btn btn-outline btn-lg">Explore Features</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper fade-in" style="animation-delay: 0.2s;">
+            <div class="hero-image-bg"></div>
+            <div class="hero-dashboard-mock float-animation">
+                <div class="mock-header">
+                    <div class="mock-window-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted);">AI Assistant Active</span>
+                </div>
+                <div class="mock-card" style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px;">
+                    <div class="mock-avatar" style="background-color: var(--secondary-color); display: flex; align-items: center; justify-content: center; color: white;">
+                        <i class="fas fa-user-graduate" style="font-size: 0.8rem;"></i>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 0.85rem; margin-bottom: 2px;">Akshaya</h4>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">AI Quiz Generator Study Session</p>
+                    </div>
+                </div>
+                <div class="mock-chat-bubble bot">
+                    Hello Akshaya! Ready to generate your custom Python OOP quiz today?
+                </div>
+                <div class="mock-chat-bubble user">
+                    Yes, generate a quiz on OOP Inheritance and Polymorphism.
+                </div>
+                <div class="mock-chat-bubble bot" style="margin-bottom: 0;">
+                    Perfect. Generating a 5-question intermediate test for you right now...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <div class="badge badge-primary" style="margin-bottom: 12px;">FEATURES</div>
+            <h2>Why Choose EduTutor AI?</h2>
+            <p>Unlock custom pathways for students, dashboards for review, and AI quiz tools curated for your dynamic growth.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>Personalized AI Tutor</h3>
+                <p>Chat with a dedicated AI model that responds with structured explanations, hints, and diagrams based on your learning style.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-paste"></i></div>
+                <h3>Dynamic Quiz Generator</h3>
+                <p>Create active-recall quizzes instantly on any topic, customize question counts, and track your responses with live timers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Smart Score Analytics</h3>
+                <p>Track student performance across multiple subject disciplines with interactive visuals, completion stats, and average grades.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-history"></i></div>
+                <h3>Detailed History Logs</h3>
+                <p>Access high-level quiz attempt logs, review previously generated questions, inspect correct keys, and identify weak spots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="badge badge-primary" style="margin-bottom: 12px;">ABOUT US</div>
+            <h2>Fostering Academic Growth With Modern Artificial Intelligence</h2>
+            <p>EduTutor AI was designed by educators and artificial intelligence specialists to close the learning gap. By combining premium analytics boards with state-of-the-art interactive quiz modules, we ensure students learn efficiently.</p>
+            <div class="about-features">
+                <div class="about-feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Adaptive learning curriculums matching standard academic syllabus.</span>
+                </div>
+                <div class="about-feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Real-time analysis dashboard mapping key learning progress indexes.</span>
+                </div>
+                <div class="about-feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Instant quiz response models that guide, rather than just give answers.</span>
+                </div>
+            </div>
+        </div>
+        <div class="about-graphic">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Students studying with tablets and AI system illustration" style="border-radius: var(--border-radius-lg); width: 100%; object-fit: cover;">
+        </div>
+    </section>
+
+    <!-- Student Feedback Section -->
+    <section class="feedback-section" id="feedback">
+        <div class="section-header">
+            <div class="badge badge-primary" style="margin-bottom: 12px;">FEEDBACK</div>
+            <h2>Student Feedback (Demo Reviews)</h2>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 4px;">The following reviews are sample feedback for demonstration purposes only.</p>
+        </div>
+        <div class="feedback-grid">
+            <!-- Feedback Card 1 -->
+            <div class="feedback-card">
+                <div class="feedback-avatar-wrapper">
+                    <div class="feedback-avatar">AK</div>
+                    <div class="feedback-info">
+                        <h4>Akshaya K.</h4>
+                        <p class="feedback-role">Student</p>
+                    </div>
+                </div>
+                <p class="feedback-text">"EduTutor AI made learning easier and helped me understand difficult programming concepts like OOP and Data Structures quickly with customized mock tests."</p>
+            </div>
+
+            <!-- Feedback Card 2 -->
+            <div class="feedback-card">
+                <div class="feedback-avatar-wrapper">
+                    <div class="feedback-avatar">RK</div>
+                    <div class="feedback-info">
+                        <h4>Rahul K.</h4>
+                        <p class="feedback-role">Student</p>
+                    </div>
+                </div>
+                <p class="feedback-text">"The AI quiz generator and personalized dashboard analytics dramatically improved my exam preparation."</p>
+            </div>
+
+            <!-- Feedback Card 3 -->
+            <div class="feedback-card">
+                <div class="feedback-avatar-wrapper">
+                    <div class="feedback-avatar">SP</div>
+                    <div class="feedback-info">
+                        <h4>Sneha P.</h4>
+                        <p class="feedback-role">Student</p>
+                    </div>
+                </div>
+                <p class="feedback-text">"I love the interactive quiz dashboard, loading animations, and clear answer explanations. It makes tracking my scores simple."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-info-card">
+            <h3>Get In Touch</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 30px;">Have questions about integrating EduTutor AI into your study routine? Fill out the form or reach us via details below.</p>
+            
+            <div class="contact-method">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email Us</h4>
+                    <p>support@edututor.ai</p>
+                </div>
+            </div>
+            <div class="contact-method">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <h4>Call Support</h4>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="contact-method">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Headquarters</h4>
+                    <p>100 Innovation Way, Suite 400<br>San Francisco, CA 94107</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-container">
+            <h3>Send a Message</h3>
+            <form id="contact-form" onsubmit="event.preventDefault(); showToast('Message sent successfully! We will contact you soon.', 'success'); this.reset();">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-name">Full Name</label>
+                        <input type="text" id="contact-name" class="form-control" placeholder="Akshaya" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" class="form-control" placeholder="akshaya@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" class="form-control" placeholder="AI Quiz Customizations Inquiry" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Your Message</label>
+                    <textarea id="contact-message" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span>EduTutor AI</span>
+                </div>
+                <p>EduTutor AI is an innovative, customized student mentoring portal powered by machine learning algorithms that adapt to each user's curriculum requirements.</p>
+                <div class="social-links">
+                    <a href="#" class="btn-icon" aria-label="Twitter link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn-icon" aria-label="LinkedIn link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="btn-icon" aria-label="Facebook link"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#hero">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#about">About</a>
+                    <a href="#feedback">Feedback</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Portal Roles</h3>
+                <div class="footer-links">
+                    <a href="login.html">Student Portal</a>
+                    <a href="login.html">Register Account</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter to receive the latest updates, feature releases, and academic reports.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed to newsletter!', 'success'); this.reset();">
+                    <input type="email" class="form-control" placeholder="your@email.com" required>
+                    <button type="submit" class="btn btn-primary" aria-label="Subscribe to newsletter"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduTutor AI. All rights reserved.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navActions = document.getElementById('nav-actions');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navActions.classList.toggle('active');
+            
+            const icon = mobileToggle.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        // Close mobile nav when link is clicked
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navActions.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>

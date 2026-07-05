@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduTutor AI</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">LOADING PORTAL</div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span>EduTutor AI</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="sidebar-menu-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="quiz.html" class="sidebar-menu-item">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Quiz Generator</span>
+                </a>
+                <a href="history.html" class="sidebar-menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>Quiz History</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon" id="sidebar-toggle-btn" aria-label="Toggle Navigation Drawer">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="header-title-text">Student Portal</span>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Theme Toggle -->
+                    <button class="btn-icon theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="dropdown-container">
+                        <button class="btn-icon" data-dropdown-trigger="notif-menu" aria-label="Open notifications dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-dot notif-badge-dot"></span>
+                        </button>
+                        <div class="dropdown-menu" id="notif-menu">
+                            <div class="dropdown-header">
+                                <h4>Notifications</h4>
+                                <button class="btn-text" id="mark-all-read" style="font-size: 0.75rem; color: var(--primary-color); font-weight: 600; cursor: pointer;">Mark all read</button>
+                            </div>
+                            <div class="dropdown-body">
+                                <div class="dropdown-item">
+                                    <i class="fas fa-robot"></i>
+                                    <div class="notif-content">
+                                        <p>Generate a quiz on Operating Systems or Machine Learning today!</p>
+                                        <span>Just now</span>
+                                    </div>
+                                </div>
+                                <div class="dropdown-item">
+                                    <i class="fas fa-award"></i>
+                                    <div class="notif-content">
+                                        <p>Dynamic statistics module integrated successfully.</p>
+                                        <span>1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown-footer">View All Notifications</div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="dropdown-container">
+                        <div class="user-profile-trigger" data-dropdown-trigger="profile-menu">
+                            <div class="feedback-avatar studentAvatarInitials" style="width: 38px; height: 38px; font-size: 0.95rem; border: 2px solid var(--primary-color);">AK</div>
+                            <span class="studentName">Akshaya</span>
+                        </div>
+                        <div class="dropdown-menu profile-menu" id="profile-menu">
+                            <div class="dropdown-header">
+                                <div>
+                                    <h4 class="studentName" style="font-size: 0.95rem; margin-bottom: 2px;">Akshaya</h4>
+                                    <p class="studentEmail" style="font-size: 0.75rem; color: var(--text-muted);">akshaya@edututor.ai</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-body">
+                                <a href="history.html" class="dropdown-item"><i class="fas fa-history"></i> My Quiz History</a>
+                                <a href="quiz.html" class="dropdown-item"><i class="fas fa-robot"></i> AI Quiz Generator</a>
+                                <a href="index.html" class="dropdown-item" id="profile-logout" style="color: var(--error-color);"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Welcome back, <span class="studentName">Akshaya</span>! <i class="fas fa-hand-wave" style="color: #fbbf24; animation: float 2s infinite;"></i></h2>
+                        <p>Your AI assistant is ready to help you study. Select from standard subjects or key in custom topics, and generate targeted revision quizzes instantly.</p>
+                    </div>
+                    <div class="welcome-graphic">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+
+                <!-- Integration Highlight Card (Call-To-Action) -->
+                <div class="panel-card" style="background: linear-gradient(to right, var(--bg-secondary), var(--primary-light)); border-left: 5px solid var(--primary-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 6px;"><i class="fas fa-sparkles" style="color: var(--warning-color); margin-right: 8px;"></i> Ready for active recall testing?</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Generate a customized Multiple-Choice Quiz instantly in Mathematics, Programming, Operating Systems, Machine Learning, and more!</p>
+                        </div>
+                        <a href="quiz.html" class="btn btn-primary">Generate AI Quiz <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Stats/Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <p>Total Quizzes Taken</p>
+                            <h3 id="stat-total-quizzes">0</h3>
+                            <span class="metric-change" style="color: var(--text-muted);"><i class="fas fa-paste"></i> Overall attempts</span>
+                        </div>
+                        <div class="metric-icon" style="background-color: var(--primary-light); color: var(--primary-color);">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <p>Average Quiz Score</p>
+                            <h3 id="stat-avg-score">0%</h3>
+                            <span class="metric-change" style="color: var(--text-muted);"><i class="fas fa-percentage"></i> Overall average</span>
+                        </div>
+                        <div class="metric-icon" style="background-color: var(--success-light); color: var(--success-color);">
+                            <i class="fas fa-award"></i>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <p>Highest Quiz Score</p>
+                            <h3 id="stat-highest-score">0%</h3>
+                            <span class="metric-change" style="color: var(--text-muted);"><i class="fas fa-trophy"></i> Personal best</span>
+                        </div>
+                        <div class="metric-icon" style="background-color: var(--warning-light); color: var(--warning-color);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subjects & Activity Grid -->
+                <div class="dashboard-grid">
+                    <!-- Enrolled Subjects Panel -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h3 class="panel-card-title">My Learning Subjects</h3>
+                        </div>
+                        
+                        <div class="subjects-grid">
+                            <!-- Programming -->
+                            <div class="subject-card">
+                                <div class="subject-header">
+                                    <div class="subject-icon" style="background-color: var(--primary-light); color: var(--primary-color);"><i class="fab fa-python"></i></div>
+                                    <span class="badge badge-success">On Track</span>
+                                </div>
+                                <h4>Python Programming</h4>
+                                <p>OOP concepts, lists, and file handlers.</p>
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Syllabus review</span>
+                                        <span>80%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 80%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Database -->
+                            <div class="subject-card">
+                                <div class="subject-header">
+                                    <div class="subject-icon" style="background-color: var(--secondary-light); color: var(--secondary-color);"><i class="fas fa-database"></i></div>
+                                    <span class="badge badge-success">On Track</span>
+                                </div>
+                                <h4>DBMS & SQL</h4>
+                                <p>Relational models and SQL joins.</p>
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Syllabus review</span>
+                                        <span>70%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 70%; background: var(--secondary-color);"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Operating Systems -->
+                            <div class="subject-card">
+                                <div class="subject-header">
+                                    <div class="subject-icon" style="background-color: var(--warning-light); color: var(--warning-color);"><i class="fas fa-microchip"></i></div>
+                                    <span class="badge badge-warning">Needs Test</span>
+                                </div>
+                                <h4>Operating Systems</h4>
+                                <p>Memory tables and CPU scheduler.</p>
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Syllabus review</span>
+                                        <span>50%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 50%; background: var(--warning-color);"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data Structures -->
+                            <div class="subject-card">
+                                <div class="subject-header">
+                                    <div class="subject-icon" style="background-color: var(--error-light); color: var(--error-color);"><i class="fas fa-network-wired"></i></div>
+                                    <span class="badge badge-success">On Track</span>
+                                </div>
+                                <h4>Data Structures</h4>
+                                <p>Trees, stacks, and search heaps.</p>
+                                <div class="progress-container">
+                                    <div class="progress-info">
+                                        <span>Syllabus review</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-fill" style="width: 85%; background: var(--error-color);"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Panel -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h3 class="panel-card-title">Recent Quiz Attempts</h3>
+                            <a href="history.html" style="font-size: 0.8rem; font-weight: 600; color: var(--primary-color);">View all logs</a>
+                        </div>
+                        
+                        <div class="activity-list" id="dashboard-recent-activity-list">
+                            <!-- Populated dynamically by dashboard.js -->
+                            <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+                                <i class="fas fa-info-circle" style="font-size: 1.5rem; margin-bottom: 8px;"></i>
+                                <p>No quizzes taken yet. Click 'Generate AI Quiz' to begin!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

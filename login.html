@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduTutor AI</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">EDU-PORTAL SECURE</div>
+    </div>
+
+    <div class="auth-container">
+        <!-- Left Side Banner -->
+        <div class="auth-sidebar">
+            <div class="auth-sidebar-header">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <span style="font-family: var(--font-heading); font-weight: 800; font-size: 1.35rem;">EduTutor AI</span>
+            </div>
+            
+            <div class="auth-sidebar-content">
+                <h2 id="sidebar-banner-title">Begin Your Personal AI Journey.</h2>
+                <p id="sidebar-banner-desc">Access your personalized lessons, construct custom quizzes on any topic, monitor your learning statistics, and challenge yourself dynamically.</p>
+            </div>
+            
+            <div class="auth-sidebar-footer">
+                <p>&copy; 2026 EduTutor AI. Adaptive Learning System.</p>
+            </div>
+        </div>
+
+        <!-- Right Side Form Panel -->
+        <div class="auth-form-panel">
+            <!-- Back to Landing Page -->
+            <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Home</a>
+
+            <div class="auth-form-wrapper">
+                <!-- Role Toggle Tabs -->
+                <div class="auth-tabs" style="display: flex; gap: 8px; margin-bottom: 24px; background-color: var(--bg-tertiary); padding: 4px; border-radius: var(--border-radius-md);">
+                    <button type="button" id="tab-student" style="flex: 1; text-align: center; font-weight: 600; padding: 10px; border-radius: var(--border-radius-sm); cursor: pointer; transition: all var(--transition-fast); background-color: var(--bg-secondary); color: var(--primary-color); box-shadow: var(--shadow-sm);">Student Login</button>
+                    <button type="button" id="tab-educator" style="flex: 1; text-align: center; font-weight: 600; padding: 10px; border-radius: var(--border-radius-sm); cursor: pointer; transition: all var(--transition-fast); background-color: transparent; color: var(--text-muted);">Educator Login</button>
+                </div>
+
+                <h1 id="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle" id="auth-subtitle">Log in to continue learning with your AI Assistant.</p>
+
+                <!-- Social Logins -->
+                <div class="social-auth" id="social-auth-panel">
+                    <button class="btn-social" id="btn-google-login"><i class="fab fa-google" style="color: #ea4335;"></i> Google</button>
+                    <button class="btn-social" id="btn-github-login"><i class="fab fa-github"></i> GitHub</button>
+                </div>
+
+                <div class="auth-separator" id="auth-separator-bar">or use credentials</div>
+
+                <!-- Main Form -->
+                <form id="student-login-form">
+                    <div class="form-group">
+                        <label for="login-name" id="label-login-name">Student Full Name</label>
+                        <input type="text" id="login-name" class="form-control" placeholder="Akshaya" value="Akshaya" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-email" id="label-login-email">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="akshaya@edututor.ai" value="akshaya@edututor.ai" required>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" value="password123" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" checked> Remember me
+                        </label>
+                        <a href="#" class="forgot-link" onclick="showToast('Password reset simulator: Please check your registered email.', 'info')">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;" id="btn-submit-login">Log In <i class="fas fa-sign-in-alt"></i></button>
+                </form>
+
+                <div class="auth-footer" id="auth-footer-notes">
+                    <p>Don't have an account? <a href="#" onclick="showToast('Registration is open. Simply type your details to log in directly.', 'info')">Sign up</a></p>
+                </div>
+            </div>
+
+            <!-- Theme Toggle Icon -->
+            <div class="auth-theme-toggle">
+                <button class="btn-icon theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('student-login-form');
+            const googleBtn = document.getElementById('btn-google-login');
+            const githubBtn = document.getElementById('btn-github-login');
+            
+            // Role tab toggles
+            const tabStudent = document.getElementById('tab-student');
+            const tabEducator = document.getElementById('tab-educator');
+            let activeRole = 'student';
+
+            if (tabStudent && tabEducator) {
+                tabStudent.addEventListener('click', () => {
+                    activeRole = 'student';
+                    
+                    // Style updates
+                    tabStudent.style.backgroundColor = 'var(--bg-secondary)';
+                    tabStudent.style.color = 'var(--primary-color)';
+                    tabStudent.style.boxShadow = 'var(--shadow-sm)';
+                    
+                    tabEducator.style.backgroundColor = 'transparent';
+                    tabEducator.style.color = 'var(--text-muted)';
+                    tabEducator.style.boxShadow = 'none';
+
+                    // Form labels & defaults
+                    document.getElementById('auth-title').textContent = "Welcome Back";
+                    document.getElementById('auth-subtitle').textContent = "Log in to continue learning with your AI Assistant.";
+                    document.getElementById('label-login-name').textContent = "Student Full Name";
+                    document.getElementById('login-name').value = "Akshaya";
+                    document.getElementById('login-name').placeholder = "Akshaya";
+                    document.getElementById('label-login-email').textContent = "Email Address";
+                    document.getElementById('login-email').value = "akshaya@edututor.ai";
+                    document.getElementById('login-email').placeholder = "akshaya@edututor.ai";
+
+                    // Sidebar Banner
+                    document.getElementById('sidebar-banner-title').textContent = "Begin Your Personal AI Journey.";
+                    document.getElementById('sidebar-banner-desc').textContent = "Access your personalized lessons, construct custom quizzes on any topic, monitor your learning statistics, and challenge yourself dynamically.";
+
+                    // Panels
+                    document.getElementById('social-auth-panel').style.display = 'grid';
+                    document.getElementById('auth-separator-bar').style.display = 'flex';
+                    document.getElementById('auth-footer-notes').style.display = 'block';
+                });
+
+                tabEducator.addEventListener('click', () => {
+                    activeRole = 'educator';
+
+                    // Style updates
+                    tabEducator.style.backgroundColor = 'var(--bg-secondary)';
+                    tabEducator.style.color = 'var(--primary-color)';
+                    tabEducator.style.boxShadow = 'var(--shadow-sm)';
+                    
+                    tabStudent.style.backgroundColor = 'transparent';
+                    tabStudent.style.color = 'var(--text-muted)';
+                    tabStudent.style.boxShadow = 'none';
+
+                    // Form labels & defaults
+                    document.getElementById('auth-title').textContent = "Educator Portal";
+                    document.getElementById('auth-subtitle').textContent = "Access your class performance analytics and student logs.";
+                    document.getElementById('label-login-name').textContent = "Educator Full Name";
+                    document.getElementById('login-name').value = "Prof. Martinez";
+                    document.getElementById('login-name').placeholder = "Prof. Martinez";
+                    document.getElementById('label-login-email').textContent = "Educator Email";
+                    document.getElementById('login-email').value = "martinez@school.edu";
+                    document.getElementById('login-email').placeholder = "martinez@school.edu";
+
+                    // Sidebar Banner
+                    document.getElementById('sidebar-banner-title').textContent = "Analyze & Mentor Classes.";
+                    document.getElementById('sidebar-banner-desc').textContent = "Track individual student timelines, discover weak topics, check quiz scores, export reports, and send recommended announcements.";
+
+                    // Panels
+                    document.getElementById('social-auth-panel').style.display = 'none';
+                    document.getElementById('auth-separator-bar').style.display = 'none';
+                    document.getElementById('auth-footer-notes').style.display = 'none';
+                });
+            }
+
+            // Form Submit Login
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('login-name').value.trim();
+                    const email = document.getElementById('login-email').value.trim();
+                    
+                    const user = {
+                        name: name,
+                        email: email,
+                        role: activeRole
+                    };
+                    
+                    localStorage.setItem('loggedInUser', JSON.stringify(user));
+                    
+                    showToast(`Login successful! Redirecting portal...`, 'success');
+                    
+                    setTimeout(() => {
+                        if (activeRole === 'student') {
+                            window.location.href = 'dashboard.html';
+                        } else {
+                            window.location.href = 'educator-dashboard.html';
+                        }
+                    }, 1200);
+                });
+            }
+
+            // Google Login Simulator
+            if (googleBtn) {
+                googleBtn.addEventListener('click', () => {
+                    const user = { name: "Akshaya", email: "akshaya@edututor.ai", role: 'student' };
+                    localStorage.setItem('loggedInUser', JSON.stringify(user));
+                    showToast('Google login successful as student Akshaya!', 'success');
+                    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+                });
+            }
+
+            // Github Login Simulator
+            if (githubBtn) {
+                githubBtn.addEventListener('click', () => {
+                    const user = { name: "Akshaya", email: "akshaya@edututor.ai", role: 'student' };
+                    localStorage.setItem('loggedInUser', JSON.stringify(user));
+                    showToast('GitHub login successful as student Akshaya!', 'success');
+                    setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

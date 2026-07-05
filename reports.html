@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Reports - EduTutor AI</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">REPORTS GENERATOR</div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo" style="color: var(--secondary-color);">
+                    <div class="logo-icon" style="background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <span>Educator Hub</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="educator-dashboard.html" class="sidebar-menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="student-analysis.html" class="sidebar-menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="student-analysis.html" class="sidebar-menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="reports.html" class="sidebar-menu-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="announcements.html" class="sidebar-menu-item">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="btn-icon" id="sidebar-toggle-btn" aria-label="Toggle Navigation Drawer">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <span class="header-title-text">Classroom Reports Portal</span>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Theme Toggle -->
+                    <button class="btn-icon theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="dropdown-container">
+                        <button class="btn-icon" data-dropdown-trigger="notif-menu" aria-label="Open notifications dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge-dot notif-badge-dot"></span>
+                        </button>
+                        <div class="dropdown-menu" id="notif-menu">
+                            <div class="dropdown-header">
+                                <h4>Notifications</h4>
+                                <button class="btn-text" id="mark-all-read" style="font-size: 0.75rem; color: var(--primary-color); font-weight: 600; cursor: pointer;">Mark all read</button>
+                            </div>
+                            <div class="dropdown-body">
+                                <div class="dropdown-item">
+                                    <i class="fas fa-exclamation-circle" style="color: var(--error-color);"></i>
+                                    <div class="notif-content">
+                                        <p>James Anderson score logged below 50% threshold.</p>
+                                        <span>20 mins ago</span>
+                                    </div>
+                                </div>
+                                <div class="dropdown-item">
+                                    <i class="fas fa-robot"></i>
+                                    <div class="notif-content">
+                                        <p>Class dynamic performance metrics compiled.</p>
+                                        <span>3 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dropdown-footer">View All Notifications</div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="dropdown-container">
+                        <div class="user-profile-trigger" data-dropdown-trigger="profile-menu">
+                            <div class="feedback-avatar studentAvatarInitials" style="width: 38px; height: 38px; font-size: 0.95rem; background: linear-gradient(135deg, var(--secondary-color), var(--primary-color)); border: 2px solid var(--secondary-color);">PM</div>
+                            <span class="studentName">Prof. Martinez</span>
+                        </div>
+                        <div class="dropdown-menu profile-menu" id="profile-menu">
+                            <div class="dropdown-header">
+                                <div>
+                                    <h4 class="studentName" style="font-size: 0.95rem; margin-bottom: 2px;">Prof. Martinez</h4>
+                                    <p class="studentEmail" style="font-size: 0.75rem; color: var(--text-muted);">martinez@school.edu</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-body">
+                                <a href="student-analysis.html" class="dropdown-item"><i class="fas fa-users"></i> Class Analytics</a>
+                                <a href="reports.html" class="dropdown-item"><i class="fas fa-file-alt"></i> Export Reports</a>
+                                <a href="index.html" class="dropdown-item" id="profile-logout" style="color: var(--error-color);"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="dashboard-body">
+                
+                <div class="dashboard-grid" style="grid-template-columns: 0.8fr 1.2fr;">
+                    
+                    <!-- Left: Report Settings -->
+                    <div class="panel-card fade-in">
+                        <div class="panel-card-header">
+                            <h3 class="panel-card-title"><i class="fas fa-sliders-h" style="color: var(--primary-color); margin-right: 8px;"></i> Configure Report</h3>
+                        </div>
+
+                        <form id="reports-config-form">
+                            <div class="form-group">
+                                <label for="report-type-select">Report Category</label>
+                                <select id="report-type-select" class="form-control" style="cursor: pointer;">
+                                    <option value="summary" selected>Class Performance Summary</option>
+                                    <option value="weakness">Students Intervention Matrix</option>
+                                    <option value="attempts">Detailed Attempts Log</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-subject-select">Subject Focus</label>
+                                <select id="report-subject-select" class="form-control" style="cursor: pointer;">
+                                    <option value="all" selected>All Subjects</option>
+                                    <option value="Python">Python Programming</option>
+                                    <option value="DBMS">DBMS & SQL</option>
+                                    <option value="Operating Systems">Operating Systems</option>
+                                    <option value="Data Structures">Data Structures</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-recipient-select">Student Roster</label>
+                                <select id="report-recipient-select" class="form-control" style="cursor: pointer;">
+                                    <option value="all" selected>All Students</option>
+                                    <option value="Akshaya">Akshaya</option>
+                                    <option value="Rahul">Rahul</option>
+                                    <option value="Sneha">Sneha</option>
+                                    <option value="James">James</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; margin-top: 10px;">
+                                Preview Report <i class="fas fa-search-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Report Preview & Downloads -->
+                    <div class="panel-card fade-in">
+                        <div class="panel-card-header" style="flex-wrap: wrap; gap: 10px;">
+                            <h3 class="panel-card-title"><i class="fas fa-file-invoice" style="color: var(--primary-color); margin-right: 8px;"></i> Report Preview</h3>
+                            
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-outline" id="btn-export-csv" style="padding: 8px 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fas fa-file-excel" style="color: var(--success-color);"></i> Export CSV
+                                </button>
+                                <button class="btn btn-outline" id="btn-export-pdf" style="padding: 8px 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 6px;">
+                                    <i class="fas fa-file-pdf" style="color: var(--error-color);"></i> Export PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Info widgets -->
+                        <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;">
+                            <div class="metric-card" style="padding: 12px; box-shadow: none; border-color: var(--border-color); background-color: var(--bg-tertiary);">
+                                <div class="metric-info">
+                                    <p style="font-size: 0.75rem;">Report Average</p>
+                                    <h3 id="report-stat-avg" style="font-size: 1.25rem; margin-top: 2px;">65%</h3>
+                                </div>
+                            </div>
+                            <div class="metric-card" style="padding: 12px; box-shadow: none; border-color: var(--border-color); background-color: var(--bg-tertiary);">
+                                <div class="metric-info">
+                                    <p style="font-size: 0.75rem;">Target Scope</p>
+                                    <h3 id="report-stat-count" style="font-size: 1.25rem; margin-top: 2px;">4 Students</h3>
+                                </div>
+                            </div>
+                            <div class="metric-card" style="padding: 12px; box-shadow: none; border-color: var(--border-color); background-color: var(--bg-tertiary);">
+                                <div class="metric-info">
+                                    <p style="font-size: 0.75rem;">Status Scope</p>
+                                    <h3 id="report-stat-risk" style="font-size: 1.25rem; margin-top: 2px; color: var(--warning-color);">2 Alerts</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data table -->
+                        <div class="table-responsive">
+                            <table class="custom-table" id="report-preview-table">
+                                <thead id="report-table-head">
+                                    <!-- Populated dynamically by reports.js -->
+                                </thead>
+                                <tbody id="report-table-body">
+                                    <!-- Populated dynamically by reports.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>
